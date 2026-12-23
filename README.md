@@ -181,6 +181,6 @@ To rebuild `inventory_summary.csv` and `jesica_server_vs_paper.csv` from our pub
 
 - **Base paper:** [1] K. Inayati and U. Chotijah, "Performance-Storage Trade-Off Analysis of MongoDB Indexing Strategies Using Large-Scale E-Commerce Data," *JESICA*, vol. 3, no. 2, July 2026. The paper published no code, so the scripts here were written from its description.
 - **Reference repository:** [KaJoGa/mysql-mongodb-indexing-benchmark](https://github.com/KaJoGa/mysql-mongodb-indexing-benchmark) (MIT licence, commit `51ed8e6`). We ran it early on to check our setup. None of its code is included here.
-- **AI assistance:** Claude, an AI assistant by Anthropic, wrote the benchmark and test scripts, helped run them on a group member's laptop, and drafted this README.
+- **AI assistance:** Claude was used to write the benchmark and test scripts.
 
 The code is under the [MIT licence](LICENSE). `CHANGES.md` lists what differs between these scripts and the versions that produced our results.
