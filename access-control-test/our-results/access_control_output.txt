@@ -1,0 +1,8 @@
+pass  find low-stock products: allowed
+pass  update stock: allowed
+pass  insert a product: allowed
+pass  create an index: denied
+pass  drop all indexes: denied
+pass  delete a product: denied
+pass  read another collection: denied
+MongoDB version: 8.2.12

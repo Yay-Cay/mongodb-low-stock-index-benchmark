@@ -1,0 +1,131 @@
+{
+ "explainVersion": "1",
+ "queryPlanner": {
+  "namespace": "inventory_bench.products",
+  "parsedQuery": {
+   "stock_quantity": {
+    "$lt": 10
+   }
+  },
+  "indexFilterSet": false,
+  "queryHash": "7A4771D6",
+  "planCacheShapeHash": "7A4771D6",
+  "planCacheKey": "8725A5D2",
+  "optimizationTimeMillis": 0,
+  "maxIndexedOrSolutionsReached": false,
+  "maxIndexedAndSolutionsReached": false,
+  "maxScansToExplodeReached": false,
+  "prunedSimilarIndexes": false,
+  "winningPlan": {
+   "isCached": false,
+   "stage": "FETCH",
+   "inputStage": {
+    "stage": "IXSCAN",
+    "keyPattern": {
+     "stock_quantity": 1
+    },
+    "indexName": "stock_quantity_1",
+    "isMultiKey": false,
+    "multiKeyPaths": {
+     "stock_quantity": []
+    },
+    "isUnique": false,
+    "isSparse": false,
+    "isPartial": false,
+    "indexVersion": 2,
+    "direction": "forward",
+    "indexBounds": {
+     "stock_quantity": [
+      "[-inf, 10)"
+     ]
+    }
+   }
+  },
+  "rejectedPlans": []
+ },
+ "executionStats": {
+  "executionSuccess": true,
+  "nReturned": 49932,
+  "executionTimeMillis": 185,
+  "totalKeysExamined": 49932,
+  "totalDocsExamined": 49932,
+  "executionStages": {
+   "isCached": false,
+   "stage": "FETCH",
+   "nReturned": 49932,
+   "executionTimeMillisEstimate": 156,
+   "works": 49933,
+   "advanced": 49932,
+   "needTime": 0,
+   "needYield": 0,
+   "saveState": 11,
+   "restoreState": 11,
+   "isEOF": 1,
+   "docsExamined": 49932,
+   "alreadyHasObj": 0,
+   "inputStage": {
+    "stage": "IXSCAN",
+    "nReturned": 49932,
+    "executionTimeMillisEstimate": 101,
+    "works": 49933,
+    "advanced": 49932,
+    "needTime": 0,
+    "needYield": 0,
+    "saveState": 11,
+    "restoreState": 11,
+    "isEOF": 1,
+    "keyPattern": {
+     "stock_quantity": 1
+    },
+    "indexName": "stock_quantity_1",
+    "isMultiKey": false,
+    "multiKeyPaths": {
+     "stock_quantity": []
+    },
+    "isUnique": false,
+    "isSparse": false,
+    "isPartial": false,
+    "indexVersion": 2,
+    "direction": "forward",
+    "indexBounds": {
+     "stock_quantity": [
+      "[-inf, 10)"
+     ]
+    },
+    "keysExamined": 49932,
+    "seeks": 1,
+    "dupsTested": 0,
+    "dupsDropped": 0
+   }
+  }
+ },
+ "queryShapeHash": "6052B6C5DE7282E08F05D7EBE1E41B83C7859BAB3BDAD43377282B2B9B0CFF0D",
+ "command": {
+  "find": "products",
+  "filter": {
+   "stock_quantity": {
+    "$lt": 10
+   }
+  },
+  "$db": "inventory_bench"
+ },
+ "serverInfo": {
+  "host": "redacted",
+  "port": 27017,
+  "version": "8.2.12",
+  "gitVersion": "0f912e80210b8fdfdcec618b14b6c0fced055cb8"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "ok": 1.0
+}

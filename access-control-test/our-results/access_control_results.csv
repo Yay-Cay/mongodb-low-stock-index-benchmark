@@ -1,0 +1,8 @@
+action,expected,actual,error_code,result
+find low-stock products,allowed,allowed,,pass
+update stock,allowed,allowed,,pass
+insert a product,allowed,allowed,,pass
+create an index,denied,denied,13,pass
+drop all indexes,denied,denied,13,pass
+delete a product,denied,denied,13,pass
+read another collection,denied,denied,13,pass

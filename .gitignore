@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.env
+
+# Written by the scripts. Our own runs are in the our-results folders.
+results/
+access_control_results.csv
+!access-control-test/our-results/access_control_results.csv
+
+# Kaggle data: download it from Kaggle, do not upload it
+archive.zip
+order.csv
+orderline.csv
+person.csv
+product.csv

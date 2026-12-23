@@ -1,0 +1,239 @@
+[
+ {
+  "size": 100000,
+  "setup": "A_none",
+  "result_count": 4949,
+  "ids_sha256": "c1ef713416ad3a59b54ee461f517584d6d196d9a2eb15a51e660b8c4ba386f03",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "COLLSCAN"
+   ],
+   "docs_examined": 100000,
+   "keys_examined": 0,
+   "returned": 4949,
+   "server_ms": 34
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 100000,
+  "setup": "B_single",
+  "result_count": 4949,
+  "ids_sha256": "c1ef713416ad3a59b54ee461f517584d6d196d9a2eb15a51e660b8c4ba386f03",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "FETCH",
+    "IXSCAN"
+   ],
+   "docs_examined": 4949,
+   "keys_examined": 4949,
+   "returned": 4949,
+   "server_ms": 5
+  },
+  "lt30_stages": [
+   "FETCH",
+   "IXSCAN"
+  ]
+ },
+ {
+  "size": 100000,
+  "setup": "C_compound",
+  "result_count": 4949,
+  "ids_sha256": "c1ef713416ad3a59b54ee461f517584d6d196d9a2eb15a51e660b8c4ba386f03",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "COLLSCAN"
+   ],
+   "docs_examined": 100000,
+   "keys_examined": 0,
+   "returned": 4949,
+   "server_ms": 221
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 100000,
+  "setup": "D_partial",
+  "result_count": 4949,
+  "ids_sha256": "c1ef713416ad3a59b54ee461f517584d6d196d9a2eb15a51e660b8c4ba386f03",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "FETCH",
+    "IXSCAN"
+   ],
+   "docs_examined": 4949,
+   "keys_examined": 4949,
+   "returned": 4949,
+   "server_ms": 5
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 500000,
+  "setup": "A_none",
+  "result_count": 24979,
+  "ids_sha256": "2d82254195de7727c07f5ea8e134c41a5155d480c21315b4ce0aab66efc25095",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "COLLSCAN"
+   ],
+   "docs_examined": 500000,
+   "keys_examined": 0,
+   "returned": 24979,
+   "server_ms": 1142
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 500000,
+  "setup": "B_single",
+  "result_count": 24979,
+  "ids_sha256": "2d82254195de7727c07f5ea8e134c41a5155d480c21315b4ce0aab66efc25095",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "FETCH",
+    "IXSCAN"
+   ],
+   "docs_examined": 24979,
+   "keys_examined": 24979,
+   "returned": 24979,
+   "server_ms": 29
+  },
+  "lt30_stages": [
+   "FETCH",
+   "IXSCAN"
+  ]
+ },
+ {
+  "size": 500000,
+  "setup": "C_compound",
+  "result_count": 24979,
+  "ids_sha256": "2d82254195de7727c07f5ea8e134c41a5155d480c21315b4ce0aab66efc25095",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "COLLSCAN"
+   ],
+   "docs_examined": 500000,
+   "keys_examined": 0,
+   "returned": 24979,
+   "server_ms": 1109
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 500000,
+  "setup": "D_partial",
+  "result_count": 24979,
+  "ids_sha256": "2d82254195de7727c07f5ea8e134c41a5155d480c21315b4ce0aab66efc25095",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "FETCH",
+    "IXSCAN"
+   ],
+   "docs_examined": 24979,
+   "keys_examined": 24979,
+   "returned": 24979,
+   "server_ms": 171
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 1000000,
+  "setup": "A_none",
+  "result_count": 49932,
+  "ids_sha256": "72190c5f8423fa17f6fdab19518ad3c6b5a1072ebf8e21b961ecb993d9b0bbad",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "COLLSCAN"
+   ],
+   "docs_examined": 1000000,
+   "keys_examined": 0,
+   "returned": 49932,
+   "server_ms": 2176
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 1000000,
+  "setup": "B_single",
+  "result_count": 49932,
+  "ids_sha256": "72190c5f8423fa17f6fdab19518ad3c6b5a1072ebf8e21b961ecb993d9b0bbad",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "FETCH",
+    "IXSCAN"
+   ],
+   "docs_examined": 49932,
+   "keys_examined": 49932,
+   "returned": 49932,
+   "server_ms": 185
+  },
+  "lt30_stages": [
+   "FETCH",
+   "IXSCAN"
+  ]
+ },
+ {
+  "size": 1000000,
+  "setup": "C_compound",
+  "result_count": 49932,
+  "ids_sha256": "72190c5f8423fa17f6fdab19518ad3c6b5a1072ebf8e21b961ecb993d9b0bbad",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "COLLSCAN"
+   ],
+   "docs_examined": 1000000,
+   "keys_examined": 0,
+   "returned": 49932,
+   "server_ms": 2261
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ },
+ {
+  "size": 1000000,
+  "setup": "D_partial",
+  "result_count": 49932,
+  "ids_sha256": "72190c5f8423fa17f6fdab19518ad3c6b5a1072ebf8e21b961ecb993d9b0bbad",
+  "matches_A": true,
+  "lt10": {
+   "stages": [
+    "FETCH",
+    "IXSCAN"
+   ],
+   "docs_examined": 49932,
+   "keys_examined": 49932,
+   "returned": 49932,
+   "server_ms": 208
+  },
+  "lt30_stages": [
+   "COLLSCAN"
+  ]
+ }
+]
