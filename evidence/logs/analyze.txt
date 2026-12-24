@@ -1,1 +1,63 @@
+raw rows: 540  summary rows: 108
+columns: ['method', 'dataset_size', 'clients', 'run', 'workload', 'op_type', 'seed', 'mean_ms', 'p95_ms', 'throughput', 'index_mb']
+  method: ['A_none', 'B_single', 'C_compound', 'D_partial']
+  dataset_size: [np.int64(100000), np.int64(500000), np.int64(1000000)]
+  clients: [np.int64(1)]
+  run: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)]
+  workload: ['balanced', 'read_heavy', 'write_heavy']
+  op_type: ['all', 'read', 'write']
+missing values: 0
+duplicate (method,size,clients,run,workload,op_type): 0
+conditions: 108  with n_runs != 5: 0
+merged rows: 108 (should equal 108 )
+mean_ms_median       max abs diff = 0.00000   rows off = 0
+mean_ms_avg          max abs diff = 0.00004   rows off = 0
+mean_ms_sd           max abs diff = 0.00005   rows off = 0
+mean_ms_min          max abs diff = 0.00000   rows off = 0
+mean_ms_max          max abs diff = 0.00000   rows off = 0
+p95_ms_median        max abs diff = 0.00000   rows off = 0
+p95_ms_avg           max abs diff = 0.00004   rows off = 0
+p95_ms_sd            max abs diff = 0.00005   rows off = 0
+throughput_median    max abs diff = 0.00000   rows off = 0
+throughput_avg       max abs diff = 0.00000   rows off = 0
+throughput_sd        max abs diff = 0.00005   rows off = 0
+index_mb_median      max abs diff = 0.00000   rows off = 0
+loaded 540 rows; methods=['A_none', 'B_single', 'C_compound', 'D_partial']; sizes=[np.int64(100000), np.int64(500000), np.int64(1000000)]; workloads=['balanced', 'read_heavy', 'write_heavy']
 
+Table I (largest size)
+           workload                method    read_mean_ms     read_p95_ms write_mean_ms  write_p95_ms throughput_ops_s
+ Read-heavy (95/5)           A: no index  2035.83 ┬▒ 6.52 2096.20 ┬▒ 20.40 0.744 ┬▒ 0.040 0.867 ┬▒ 0.008      0.52 ┬▒ 0.00
+ Read-heavy (95/5) B: single-field index   279.90 ┬▒ 7.48   298.96 ┬▒ 6.83 0.830 ┬▒ 0.031 0.989 ┬▒ 0.021      3.76 ┬▒ 0.10
+ Read-heavy (95/5)     C: compound index 2040.65 ┬▒ 24.23 2103.52 ┬▒ 16.49 0.816 ┬▒ 0.032 0.953 ┬▒ 0.017      0.52 ┬▒ 0.01
+ Read-heavy (95/5)      D: partial index   270.42 ┬▒ 8.45   290.68 ┬▒ 7.96 0.738 ┬▒ 0.040 0.858 ┬▒ 0.016      3.90 ┬▒ 0.12
+  Balanced (50/50)           A: no index 2048.64 ┬▒ 14.48 2106.31 ┬▒ 12.31 0.550 ┬▒ 0.028 0.842 ┬▒ 0.010      0.98 ┬▒ 0.01
+  Balanced (50/50) B: single-field index   274.47 ┬▒ 3.54   294.55 ┬▒ 4.34 0.612 ┬▒ 0.038 0.923 ┬▒ 0.025      7.27 ┬▒ 0.09
+  Balanced (50/50)     C: compound index 2074.77 ┬▒ 21.93 2131.18 ┬▒ 26.88 0.614 ┬▒ 0.027 0.920 ┬▒ 0.011      0.96 ┬▒ 0.01
+  Balanced (50/50)      D: partial index   280.25 ┬▒ 7.69   299.53 ┬▒ 9.58 0.555 ┬▒ 0.029 0.855 ┬▒ 0.008      7.13 ┬▒ 0.19
+Write-heavy (5/95)           A: no index 2092.48 ┬▒ 19.23 2172.62 ┬▒ 51.59 0.254 ┬▒ 0.018 0.615 ┬▒ 0.047      9.54 ┬▒ 0.09
+Write-heavy (5/95) B: single-field index  289.91 ┬▒ 11.58  322.17 ┬▒ 13.18 0.278 ┬▒ 0.020 0.656 ┬▒ 0.051     67.83 ┬▒ 2.72
+Write-heavy (5/95)     C: compound index  2095.02 ┬▒ 9.32 2171.10 ┬▒ 44.21 0.296 ┬▒ 0.015 0.649 ┬▒ 0.068      9.52 ┬▒ 0.04
+Write-heavy (5/95)      D: partial index   288.17 ┬▒ 5.01   313.28 ┬▒ 4.35 0.254 ┬▒ 0.016 0.623 ┬▒ 0.052     68.27 ┬▒ 1.20
+
+Table II
+           workload   records B_read_speedup B_write_overhead_pct C_read_speedup C_write_overhead_pct D_read_speedup D_write_overhead_pct
+ Read-heavy (95/5)   100,000          5.88x                  -2%          1.00x                 +12%          5.86x                 -10%
+ Read-heavy (95/5)   500,000          6.46x                 +21%          1.00x                 +17%          7.00x                 +10%
+ Read-heavy (95/5) 1,000,000          7.27x                 +12%          1.00x                 +10%          7.53x                  -1%
+  Balanced (50/50)   100,000          5.78x                 -10%          0.99x                  +1%          5.83x                 -12%
+  Balanced (50/50)   500,000          7.04x                 +14%          0.97x                  +4%          7.02x                  +6%
+  Balanced (50/50) 1,000,000          7.46x                 +11%          0.99x                 +12%          7.31x                  +1%
+Write-heavy (5/95)   100,000          5.83x                  +2%          1.00x                  +9%          5.99x                  -8%
+Write-heavy (5/95)   500,000          6.30x                 +15%          1.00x                 +14%          6.55x                  +4%
+Write-heavy (5/95) 1,000,000          7.22x                 +10%          1.00x                 +17%          7.26x                  +0%
+
+Table III
+   records  A_total_index_mb_median  B_total_index_mb_median  C_total_index_mb_median  D_total_index_mb_median  B_extra_mb_median  B_extra_mb_min  B_extra_mb_max  C_extra_mb_median  C_extra_mb_min  C_extra_mb_max  D_extra_mb_median  D_extra_mb_min  D_extra_mb_max
+  100,000                     1.04                     1.57                     2.19                     1.08               0.53            0.52            1.04               1.15            0.85            1.70               0.04            0.04            0.07
+  500,000                     5.54                     8.90                    11.06                     5.71               3.35            2.77            5.55               5.52            3.83            8.58               0.16           -0.23            0.27
+1,000,000                    11.39                    17.78                    20.90                    11.79               6.11            5.49           10.50               9.51            8.07           15.22               0.30           -0.17            0.59
+saved tables/welch_tests.csv
+saved figure fig1_read_latency_vs_size
+saved figure fig2_write_overhead
+saved figure fig3_extra_index_storage
+saved figure fig4_per_run_spread_500k_balanced
