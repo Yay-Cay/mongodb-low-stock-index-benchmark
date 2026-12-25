@@ -1,0 +1,12 @@
+[
+  {"id": "q01_lowstock_lt10_BENCHMARK", "filter": {"stock_quantity": {"$lt": 10}}},
+  {"id": "q02_lt5_inside_partial",      "filter": {"stock_quantity": {"$lt": 5}}},
+  {"id": "q03_lt20_outside_partial",    "filter": {"stock_quantity": {"$lt": 20}}},
+  {"id": "q04_lte10_boundary",          "filter": {"stock_quantity": {"$lte": 10}}},
+  {"id": "q05_equal_0",                 "filter": {"stock_quantity": 0}},
+  {"id": "q06_range_10_to_50",          "filter": {"stock_quantity": {"$gte": 10, "$lt": 50}}},
+  {"id": "q07_no_match",                "filter": {"stock_quantity": {"$lt": -1000}}},
+  {"id": "q08_top20_lowest",            "filter": {"stock_quantity": {"$lt": 10}}, "sort": [["stock_quantity", 1]], "limit": 20},
+  {"id": "q09_category_lowstock",       "filter": {"category": "@category0", "stock_quantity": {"$lt": 10}}},
+  {"id": "q10_category_only",           "filter": {"category": "@category0"}}
+]

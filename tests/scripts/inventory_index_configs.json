@@ -1,0 +1,12 @@
+{
+  "A_none": [],
+  "B_single": [
+    {"keys": [["stock_quantity", 1]]}
+  ],
+  "C_compound": [
+    {"keys": [["category", 1], ["stock_quantity", 1]]}
+  ],
+  "D_partial": [
+    {"keys": [["stock_quantity", 1]], "partialFilterExpression": {"stock_quantity": {"$lt": 10}}}
+  ]
+}
