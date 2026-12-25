@@ -234,7 +234,7 @@ $uri = "mongodb://admin:CHANGE_ME_PASSWORD@localhost:27018/?authSource=admin"
 python tests/scripts/access_control_test.py --admin-uri $uri --host localhost:27018 --db index_test --out evidence/data/access_control_results.csv
 ```
 
-Expected: 20 of 20 checks pass. Roles `ac_reader` (find, listIndexes), `ac_tuner` (find, listIndexes, createIndex, dropIndex), `ac_app` (find, insert) and an unauthenticated connection are each tried on 5 operations and compared with the expected result. Use a variable for the connection string, as above, and do not write the password into any file.
+Expected: 20 of 20 checks pass. Roles `ac_reader` (find, listIndexes), `ac_tuner` (find, listIndexes, createIndex, dropIndex), `ac_app` (find, insert, update, remove; the test tries find and insert) and an unauthenticated connection are each tried on 5 operations and compared with the expected result. Use a variable for the connection string, as above, and do not write the password into any file.
 
 (`access-control-test/access_control_test.py` is Member 2's separate test of an application role on the benchmark server, port 27018, MongoDB 8.2.12.)
 
