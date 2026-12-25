@@ -1,0 +1,67 @@
+runs: 540 rows, log: 180 rows, summary: 108 rows
+check 1: all 108 conditions have 5 runs  -> OK
+check 2: recomputed medians vs inventory_summary.csv, max difference = 0.000000 ms -> OK
+check 3: A,B,C,D end with identical data in 45/45 size/workload/run groups
+access control: 20/20 checks passed
+integrity: 84 rows, all match reference and scan: True
+
+Index used (True) per query and setup:
+ setup                       A_none B_single C_compound D_partial
+query_id                                                        
+q01_lowstock_lt10_BENCHMARK  False     True      False      True
+q02_lt5_inside_partial       False     True      False      True
+q03_lt20_outside_partial     False     True      False     False
+q04_lte10_boundary           False     True      False     False
+q05_equal_0                  False     True      False      True
+q06_range_10_to_50           False     True      False     False
+q07_no_match                 False     True      False      True
+q08_top20_lowest             False     True      False      True
+q09_category_lowstock        False     True       True      True
+q10_category_only            False    False       True     False
+
+Table I (largest size)
+               workload                 setup read_mean_ms_median (min-max) read_p95_ms_median write_mean_ms_median (min-max) write_p95_ms_median throughput_ops_s_median
+Read-heavy (95% reads)           A: no index        2039.9 (2026.4-2041.0)             2101.6            0.734 (0.703-0.806)                0.87                    0.52
+Read-heavy (95% reads)       B: single-field           281.5 (268.4-288.6)              301.7            0.813 (0.809-0.881)                0.99                    3.74
+Read-heavy (95% reads)           C: compound        2047.5 (2000.7-2060.9)             2102.5            0.816 (0.784-0.869)                0.95                    0.51
+Read-heavy (95% reads) D: partial (proposed)           267.2 (263.5-284.6)              288.7            0.724 (0.705-0.808)                0.86                    3.94
+  Balanced (50% reads)           A: no index        2049.1 (2031.0-2070.5)             2111.7            0.538 (0.534-0.599)                0.85                    0.98
+  Balanced (50% reads)       B: single-field           273.1 (270.5-279.7)              293.6            0.596 (0.586-0.678)                0.92                    7.31
+  Balanced (50% reads)           C: compound        2065.3 (2056.8-2112.0)             2124.9            0.609 (0.589-0.659)                0.92                    0.97
+  Balanced (50% reads) D: partial (proposed)           277.2 (273.8-293.2)              295.1            0.542 (0.538-0.607)                0.86                    7.20
+Write-heavy (5% reads)           A: no index        2088.8 (2070.5-2113.7)             2161.4            0.247 (0.239-0.284)                0.61                    9.55
+Write-heavy (5% reads)       B: single-field           288.6 (273.1-302.0)              325.0            0.272 (0.261-0.314)                0.65                   67.90
+Write-heavy (5% reads)           C: compound        2097.1 (2084.0-2106.1)             2160.3            0.288 (0.280-0.316)                0.63                    9.51
+Write-heavy (5% reads) D: partial (proposed)           288.8 (280.4-294.4)              313.4            0.245 (0.241-0.280)                0.62                   68.16
+
+Table II
+               workload documents B_read_speedup B_write_overhead_pct_median (min-max) C_read_speedup C_write_overhead_pct_median (min-max) D_read_speedup D_write_overhead_pct_median (min-max)
+Read-heavy (95% reads)   100,000           5.86                         -3 (-6 to +5)           1.00                       +13 (+4 to +23)           5.86                       -11 (-15 to -5)
+Read-heavy (95% reads)   500,000           6.49                      +17 (+14 to +33)           1.00                      +19 (+12 to +21)           6.41                        +6 (+1 to +31)
+Read-heavy (95% reads) 1,000,000           7.25                       +11 (+9 to +15)           1.00                        +8 (+7 to +13)           7.63                         +0 (-3 to +0)
+  Balanced (50% reads)   100,000           5.81                        -9 (-18 to -6)           1.00                         +6 (-6 to +6)           5.84                       -11 (-20 to -7)
+  Balanced (50% reads)   500,000           6.60                       +13 (+2 to +30)           1.00                       +8 (-14 to +15)           6.56                        +3 (-9 to +24)
+  Balanced (50% reads) 1,000,000           7.50                       +12 (+8 to +13)           0.99                      +10 (+10 to +15)           7.39                         +1 (-1 to +3)
+Write-heavy (5% reads)   100,000           5.81                       +5 (-10 to +13)           1.00                        +9 (+6 to +15)           5.83                        -8 (-16 to -1)
+Write-heavy (5% reads)   500,000           6.26                       +14 (+9 to +28)           1.01                       +14 (+8 to +25)           6.55                        +4 (-1 to +11)
+Write-heavy (5% reads) 1,000,000           7.24                       +11 (+3 to +14)           1.00                      +18 (+11 to +21)           7.23                         -1 (-1 to +2)
+
+Table III
+ documents               workload  B_secondary_index_mb_median  C_secondary_index_mb_median  D_secondary_index_mb_median  B_over_D
+  100,000 Read-heavy (95% reads)                        0.762                        1.145                        0.039      19.5
+  100,000   Balanced (50% reads)                        0.523                        1.699                        0.039      13.4
+  100,000 Write-heavy (5% reads)                        0.523                        0.852                        0.039      13.4
+  500,000 Read-heavy (95% reads)                        3.355                        4.219                        0.164      20.5
+  500,000   Balanced (50% reads)                        5.309                        5.512                        0.270      19.7
+  500,000 Write-heavy (5% reads)                        2.773                        8.105                        0.137      20.2
+1,000,000 Read-heavy (95% reads)                        6.094                        8.398                        0.297      20.5
+1,000,000   Balanced (50% reads)                        9.840                        9.492                        0.453      21.7
+1,000,000 Write-heavy (5% reads)                        6.285                       15.086                        0.270      23.3
+
+D vs B: p<0.05 in 3 of 18 comparisons
+saved figures/fig1_search_time_vs_size
+saved figures/fig3_write_overhead
+saved figures/fig4_index_storage
+saved figures/fig2_run_spread_500k_balanced
+
+Done. Tables in analysis\tables and figures in analysis\figures

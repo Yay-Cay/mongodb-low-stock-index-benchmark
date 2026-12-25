@@ -1,0 +1,10 @@
+﻿documents,workload,B_secondary_index_mb_median,C_secondary_index_mb_median,D_secondary_index_mb_median,B_over_D
+"100,000",Read-heavy (95% reads),0.762,1.145,0.039,19.5
+"100,000",Balanced (50% reads),0.523,1.699,0.039,13.4
+"100,000",Write-heavy (5% reads),0.523,0.852,0.039,13.4
+"500,000",Read-heavy (95% reads),3.355,4.219,0.164,20.5
+"500,000",Balanced (50% reads),5.309,5.512,0.27,19.7
+"500,000",Write-heavy (5% reads),2.773,8.105,0.137,20.2
+"1,000,000",Read-heavy (95% reads),6.094,8.398,0.297,20.5
+"1,000,000",Balanced (50% reads),9.84,9.492,0.453,21.7
+"1,000,000",Write-heavy (5% reads),6.285,15.086,0.27,23.3

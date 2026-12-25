@@ -1,0 +1,11 @@
+﻿query_id,A_none,B_single,C_compound,D_partial
+q01_lowstock_lt10_BENCHMARK,False,True,False,True
+q02_lt5_inside_partial,False,True,False,True
+q03_lt20_outside_partial,False,True,False,False
+q04_lte10_boundary,False,True,False,False
+q05_equal_0,False,True,False,True
+q06_range_10_to_50,False,True,False,False
+q07_no_match,False,True,False,True
+q08_top20_lowest,False,True,False,True
+q09_category_lowstock,False,True,True,True
+q10_category_only,False,False,True,False

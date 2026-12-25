@@ -1,0 +1,13 @@
+﻿workload,setup,read_mean_ms_median (min-max),read_p95_ms_median,write_mean_ms_median (min-max),write_p95_ms_median,throughput_ops_s_median
+Read-heavy (95% reads),A: no index,2039.9 (2026.4-2041.0),2101.6,0.734 (0.703-0.806),0.87,0.52
+Read-heavy (95% reads),B: single-field,281.5 (268.4-288.6),301.7,0.813 (0.809-0.881),0.99,3.74
+Read-heavy (95% reads),C: compound,2047.5 (2000.7-2060.9),2102.5,0.816 (0.784-0.869),0.95,0.51
+Read-heavy (95% reads),D: partial (proposed),267.2 (263.5-284.6),288.7,0.724 (0.705-0.808),0.86,3.94
+Balanced (50% reads),A: no index,2049.1 (2031.0-2070.5),2111.7,0.538 (0.534-0.599),0.85,0.98
+Balanced (50% reads),B: single-field,273.1 (270.5-279.7),293.6,0.596 (0.586-0.678),0.92,7.31
+Balanced (50% reads),C: compound,2065.3 (2056.8-2112.0),2124.9,0.609 (0.589-0.659),0.92,0.97
+Balanced (50% reads),D: partial (proposed),277.2 (273.8-293.2),295.1,0.542 (0.538-0.607),0.86,7.20
+Write-heavy (5% reads),A: no index,2088.8 (2070.5-2113.7),2161.4,0.247 (0.239-0.284),0.61,9.55
+Write-heavy (5% reads),B: single-field,288.6 (273.1-302.0),325.0,0.272 (0.261-0.314),0.65,67.90
+Write-heavy (5% reads),C: compound,2097.1 (2084.0-2106.1),2160.3,0.288 (0.280-0.316),0.63,9.51
+Write-heavy (5% reads),D: partial (proposed),288.8 (280.4-294.4),313.4,0.245 (0.241-0.280),0.62,68.16
