@@ -1,1 +1,5 @@
 pymongo==4.20.3
+pandas
+numpy
+scipy
+matplotlib

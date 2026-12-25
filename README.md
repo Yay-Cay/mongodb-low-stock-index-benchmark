@@ -184,3 +184,71 @@ To rebuild `inventory_summary.csv` and `jesica_server_vs_paper.csv` from our pub
 - **AI assistance:** Claude was used to write the benchmark and test scripts.
 
 The code is under the [MIT licence](LICENSE). `CHANGES.md` lists what differs between these scripts and the versions that produced our results.
+
+
+## Analysis, integrity test and access-control test (Member 3)
+
+These parts were added after the benchmark runs. They do not change the benchmark code or its timings.
+
+| Folder | What it holds |
+|---|---|
+| `analysis/` | `analyze_inventory.py`, the tables (`tables/`) and figures (`figures/`) used in the report, and `analyze_output.txt` (the console output) |
+| `tests/scripts/` | `integrity_test.py`, `access_control_test.py` and their configuration files |
+| `evidence/` | Results (`data/`), console logs (`logs/`) and screenshots (`screenshots/`) of the two tests and of `benchmark.py validate` |
+
+### Tables and figures
+
+Needs `pandas`, `numpy`, `scipy` and `matplotlib` (`pip install pandas numpy scipy matplotlib`; also add these four names to `requirements.txt`). From the repository root:
+
+```
+python analysis/analyze_inventory.py
+```
+
+It reads `inventory-benchmark/our-results/inventory_runs.csv`, `inventory_run_log.csv` and `inventory_summary.csv`, `jesica-reproduction/our-results/jesica_server_vs_paper.csv` and `evidence/data/*.csv`. It checks that all 108 conditions have 5 runs and that Member 2's summary matches the raw runs, then writes the tables and four figures to `analysis/`. Statistics are medians with min–max, and exact Mann–Whitney U tests (5 vs 5 runs, so the smallest possible p is 0.0079).
+
+### Integrity test (indexes must not change answers)
+
+Run on the team's data (the same data as the benchmark, from `generate.py`). The test needs a MongoDB server without a password on port 27017:
+
+```
+docker run -d --name mongo-noauth -p 27017:27017 mongo
+docker exec mongo-noauth mongod --version
+cd inventory-benchmark
+python benchmark.py load
+python benchmark.py validate
+cd ..
+python tests/scripts/integrity_test.py --uri mongodb://localhost:27017 --db inventory_bench --source-coll master_100000 --coll products_integrity --configs tests/scripts/inventory_index_configs.json --queries tests/scripts/inventory_queries.json --updates 5000 --out evidence/data/integrity_results.csv
+```
+
+Expected: `benchmark.py load` reports 4,949 low-stock products at 100,000 products and `validate` ends with `VALIDATION PASSED`. The integrity test ends with `PASS: every index setup gave identical results (and identical data after updates)`. q01 returns 4,949 documents. The partial index (setup D) is used for q01, q02, q05, q07, q08 and q09, and not for q03, q04, q06 and q10. The test drops and refills only `products_integrity`; the master collection is never changed.
+
+### Access-control test
+
+This test needs a server with authentication on (a separate server, not the one above):
+
+```
+docker run -d --name mongo-auth -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=CHANGE_ME_PASSWORD -p 27018:27017 mongo
+```
+```
+$uri = "mongodb://admin:CHANGE_ME_PASSWORD@localhost:27018/?authSource=admin"
+python tests/scripts/access_control_test.py --admin-uri $uri --host localhost:27018 --db index_test --out evidence/data/access_control_results.csv
+```
+
+Expected: 20 of 20 checks pass. Roles `ac_reader` (find, listIndexes), `ac_tuner` (find, listIndexes, createIndex, dropIndex), `ac_app` (find, insert) and an unauthenticated connection are each tried on 5 operations and compared with the expected result. Use a variable for the connection string, as above, and do not write the password into any file.
+
+(`access-control-test/access_control_test.py` is Member 2's separate test of an application role on the benchmark server, port 27018, MongoDB 8.2.12.)
+
+### Environment of these tests
+
+| | Benchmark (`inventory-benchmark/`, `jesica-reproduction/`) | Integrity and access-control tests (`evidence/`) |
+|---|---|---|
+| MongoDB | 8.2.12, native Windows service | 9.0.9, Docker (`mongo` image) |
+| Run by | Member 2 | Member 3 |
+| What is measured | time and storage | correctness and permissions (no timings) |
+
+### Notes
+
+* The `evidence/logs/*.txt` files are console output saved from PowerShell.
+* Tests ran on MongoDB 9.0.9 and the benchmark on 8.2.12. The tests check correctness, which does not depend on timing.
+* AI assistance: the analysis and test scripts and the draft of the results text were written with the help of an AI assistant and were checked and run by the team. 
+
