@@ -198,7 +198,7 @@ These parts were added after the benchmark runs. They do not change the benchmar
 
 ### Tables and figures
 
-Needs `pandas`, `numpy`, `scipy` and `matplotlib` (`pip install pandas numpy scipy matplotlib`; also add these four names to `requirements.txt`). From the repository root:
+Needs `pandas`, `numpy`, `scipy` and `matplotlib` (`pip install pandas numpy scipy matplotlib`). From the repository root:
 
 ```
 python analysis/analyze_inventory.py
