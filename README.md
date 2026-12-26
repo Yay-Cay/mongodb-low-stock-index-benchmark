@@ -175,7 +175,7 @@ To rebuild `inventory_summary.csv` and `jesica_server_vs_paper.csv` from our pub
 - One client, one laptop, one MongoDB version, and generated data.
 - Every product was equally likely to be updated, although real shops have popular items.
 - Three runs at 500,000 products in the first repeat (B balanced, D balanced and D read-heavy) were unusually fast: searches took about 90 ms instead of about 160 ms. We didn't find the cause. We kept these runs and report medians.
-- The first base paper run used a faster laptop fan mode than the later runs.
+- An earlier Python-timed run of the base paper test is included but not used in the report.
 
 ## Credits
 
